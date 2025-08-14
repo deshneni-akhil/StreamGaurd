@@ -1,0 +1,24 @@
+# Gateway Service Configuration
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+kafka:
+  brokers: "localhost:9093"
+  topic: "events"
+
+rate_limit:
+  enabled: true
+  rps: 5000  # Requests per second
+  burst: 1000  # Burst size
+  per_source: true  # Apply rate limit per source
+
+batching:
+  enabled: true
+  max_size: 100  # Maximum batch size
+  max_interval: "1s"  # Maximum time to wait for a batch
+  worker_count: 5  # Number of batch workers
+  queue_capacity: 10000  # Event queue capacity
+
+log_level: "info"  # debug, info, warn, error

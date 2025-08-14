@@ -1,0 +1,26 @@
+# Processor Service Configuration
+
+kafka:
+  brokers: "localhost:9093"
+  topic: "events"
+  consumer_group: "event-processor"
+
+cassandra:
+  hosts: "localhost"
+  keyspace: "events"
+
+elasticsearch:
+  addresses: "http://localhost:9200"
+  index_prefix: "events"
+
+processing:
+  batch_size: 100
+  worker_count: 5
+  commit_interval: "5s"
+  max_retries: 3
+  retry_delay: "1s"
+
+metrics:
+  address: ":9091"
+
+log_level: "info"  # debug, info, warn, error
